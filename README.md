@@ -12,7 +12,8 @@ newer Stata versions.
 
 Installation from GitHub:
 
-    . net install moremata, replace from(https://raw.githubusercontent.com/benjann/moremata/master/)
+    . net from https://raw.githubusercontent.com/benjann/moremata/master/
+    . net install moremata, replace
 
 ---
 
@@ -169,6 +170,10 @@ Functions:
 ---
 
 Main changes:
+
+    21dec2025 (2.0.6)
+    - mm_quantile(): quantile estimators "california", "beard", "benard", "cooper",
+      and "gringorten" added; keywords now supported to select quantile estimators
 
     16jun2025 (2.0.5)
     - mm_loclin(): version control now set to 14.2 so that use of function
