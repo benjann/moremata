@@ -1,5 +1,5 @@
 {smcl}
-{* 05dec2024}{...}
+{* 05dec2026}{...}
 {cmd:help mata mm_matlist()}
 {hline}
 
@@ -65,8 +65,9 @@ where
     (lines between the row labels and table body and between the column
     labels and the table body; see help {helpb tabulate}). {it:border}==3 uses a
     style similar to a coefficients table (like {it:border}==2 but with
-    top and bottom lines; see help {helpb ereturn display}). The default is
-    {it:border}==1.
+    top and bottom lines; see help {helpb ereturn display}). {it:border}==4 is
+    like {it:border}==3 but omits the indentation of row labels by two
+    spaces. The default is {it:border}==1.
 
 {pstd}
     {it:rstripe} and {it:cstripe} may be used to provide row and column

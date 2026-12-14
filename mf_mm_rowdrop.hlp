@@ -1,0 +1,152 @@
+{smcl}
+{* 21nov2026}{...}
+{cmd:help mata mm_rowdrop()}
+{hline}
+
+{title:Title}
+
+{p 4 17 2}
+{bf:mm_rowdrop() -- Drop specified rows or columns from a matrix}
+
+
+{title:Syntax}
+
+{p 8 24 2}
+{it:transmorphic matrix} {cmd:mm_rowdrop(}{it:transmorphic matrix X}{cmd:,} {it:real vector p}{cmd:)}
+
+{p 8 24 2}
+{it:transmorphic matrix} {cmd:mm_coldrop(}{it:transmorphic matrix X}{cmd:,} {it:real vector p}{cmd:)}
+
+{p 8 24 2}
+{it:real vector} {cmd:mm_compindex(}{it:real vector p} [{cmd:,} {it: real scalar maxindex}]{cmd:)}
+
+
+{title:Description}
+
+{pstd}
+    {cmd:mm_rowdrop()} returns a copy of matrix {it:X} from which selected rows
+    have been removed. Vector {it:p} specifies the subscripts of the rows to be
+    dropped; all rows are dropped if {it:p} = {cmd:.} (missing).
+
+{pstd}
+    {cmd:mm_coldrop()} returns a copy of matrix {it:X} from which selected columns
+    have been removed. Vector {it:p} specifies the subscripts of the columns to be
+    dropped; all columns are dropped if {it:p} = {cmd:.} (missing).
+
+{pstd}
+    {cmd:mm_compindex()} returns the complementary index of {it:p}, that is, a
+    vector containing the subscripts in {c -(}1,...,{it:maxindex}{c )-} that
+    are not contained in vector {it:p}. Optional argument {it:maxindex} sets
+    the largest subscript; the default is {cmd:max(}{it:p}{cmd:)}. A column
+    vector (row vector) is returned if {it:p} is a column vector (row
+    vector); a column vector is returned if {it:p} is a scalar.
+
+
+{title:Examples}
+
+    {com}: X = (11, 12, 13, 14) \ (21, 22, 23, 24) \ (31, 32, 33, 34)
+    {res}
+    {com}: X
+    {res}       {txt} 1    2    3    4
+        {c TLC}{hline 21}{c TRC}
+      1 {c |}  {res}11   12   13   14{txt}  {c |}
+      2 {c |}  {res}21   22   23   24{txt}  {c |}
+      3 {c |}  {res}31   32   33   34{txt}  {c |}
+        {c BLC}{hline 21}{c BRC}
+    
+    {com}: mm_rowdrop(X, 2)
+    {res}       {txt} 1    2    3    4
+        {c TLC}{hline 21}{c TRC}
+      1 {c |}  {res}11   12   13   14{txt}  {c |}
+      2 {c |}  {res}31   32   33   34{txt}  {c |}
+        {c BLC}{hline 21}{c BRC}
+    
+    {com}: mm_coldrop(X, (2,3))
+    {res}       {txt} 1    2
+        {c TLC}{hline 11}{c TRC}
+      1 {c |}  {res}11   14{txt}  {c |}
+      2 {c |}  {res}21   24{txt}  {c |}
+      3 {c |}  {res}31   34{txt}  {c |}
+        {c BLC}{hline 11}{c BRC}
+    
+    {com}: mm_coldrop(mm_rowdrop(X, 2), (2,3))
+    {res}       {txt} 1    2
+        {c TLC}{hline 11}{c TRC}
+      1 {c |}  {res}11   14{txt}  {c |}
+      2 {c |}  {res}31   34{txt}  {c |}
+        {c BLC}{hline 11}{c BRC}
+    
+    {com}: mm_compindex(2, rows(X))
+    {res}       {txt}1
+        {c TLC}{hline 5}{c TRC}
+      1 {c |}  {res}1{txt}  {c |}
+      2 {c |}  {res}3{txt}  {c |}
+        {c BLC}{hline 5}{c BRC}
+    
+    {com}: mm_compindex((2,3), cols(X))
+    {res}       {txt}1   2
+        {c TLC}{hline 9}{c TRC}
+      1 {c |}  {res}1   4{txt}  {c |}
+        {c BLC}{hline 9}{c BRC}
+    {txt}
+
+{title:Conformability}
+
+    {cmd:mm_rowdrop(}{it:X}{cmd:,} {it:p}{cmd:)}:
+             {it:X}:  {it:r x c}
+             {it:p}:  {it:n x} 1 or 1 {it:x n}
+        {it:result}:  {it:m x c}
+
+    {cmd:mm_coldrop(}{it:X}{cmd:,} {it:p}{cmd:)}:
+             {it:X}:  {it:r x c}
+             {it:p}:  {it:n x} 1 or 1 {it:x n}
+        {it:result}:  {it:r x m}
+
+    {cmd:mm_compindex(}{it:p}{cmd:,} {it:maxindex}{cmd:)}:
+             {it:p}:  {it:n x} 1 or 1 {it:x n}
+      {it:maxindex}:  1 {it:x} 1
+        {it:result}:  {it:m x} 1 or 1 {it:x m}
+
+
+{title:Diagnostics}
+
+{pstd}
+    {cmd:mm_rowdrop()} returns error if {it:p} contains values larger than the
+    number of rows in {it:X}. 
+
+{pstd}
+    {cmd:mm_coldrop()} returns error if {it:p} contains values larger than the
+    number of columns in {it:X}.
+
+{pstd}
+    {cmd:mm_compindex()} returns error if the maximum value in {it:p} is
+    larger than {it:maxindex}. 
+
+{pstd}
+    All functions return error if {it:p} contains values smaller than 1.
+
+{pstd}
+    {cmd:mm_rowdrop()} and {cmd:mm_coldrop()} return error if
+    {cmd:length(}{it:p}{cmd:)}>1 and {it:p} contains missing values.
+
+{pstd}
+    {cmd:mm_compindex()} returns error if {it:p} contains missing values.
+
+
+{title:Source code}
+
+{pstd}
+    {help moremata11_source##mm_rowdrop:mm_rowdrop.mata}
+
+
+{title:Author}
+
+{pstd}
+    Ben Jann, University of Bern, ben.jann@unibe.ch
+
+
+{title:Also see}
+
+{p 4 13 2}
+Online:  help for
+{helpb moremata}, {helpb m2_subscripts:[M-2] Subscripts}

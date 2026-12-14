@@ -3,7 +3,7 @@ d moremata: module providing various Mata functions
 d 
 d Author: Ben Jann, University of Bern, ben.jann@unibe.ch
 d
-d Distribution-Date: 20260111
+d Distribution-Date: 20261214
 f lmoremata.mlib
 f lmoremata10.mlib
 f lmoremata11.mlib
@@ -70,6 +70,7 @@ f mf_mm_realofstr.hlp
 f mf_mm_regexr.hlp
 f mf_mm_relrank.hlp
 f mf_mm_root.hlp
+f mf_mm_rowdrop.hlp
 f mf_mm_sample.hlp
 f mf_mm_seq.hlp
 f mf_mm_sort.hlp

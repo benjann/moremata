@@ -151,6 +151,9 @@ Functions:
   * `mm_unorder2()`: stable version of `unorder()`
   * `mm_jumble2()`: stable version of `jumble()`
   * `mm__jumble2()`: stable version of `_jumble()`
+  * `mm_rowdrop()`: drop rows
+  * `mm_coldrop()`: drop columns
+  * `mm_compindex()`: obtain complementary index
   * `mm_pieces()`: break string into pieces
   * `mm_npieces()`: count number of pieces
   * `_mm_npieces()`: count number of pieces
@@ -170,6 +173,9 @@ Functions:
 ---
 
 Main changes:
+
+    21nov2026 (2.0.7)
+    - mm_rowdrop(), mm_coldrop(), and mm_compindex() added 
 
     21dec2025 (2.0.6)
     - mm_quantile(): quantile estimators "california", "beard", "benard", "cooper",

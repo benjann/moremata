@@ -1,5 +1,5 @@
 {smcl}
-{* 28may2025}{...}
+{* 21nov2026}{...}
 {cmd:help moremata}{...}
 {right:{browse "http://github.com/benjann/moremata/"}}
 {hline}
@@ -439,6 +439,14 @@
 {col 41}stable version of {cmd:jumble()}
 {col 22}{cmd:mm__jumble2()}{...}
 {col 41}stable version of {cmd:_jumble()}
+
+{col 5}{bf:{help mf_mm_rowdrop:mm_rowdrop()}}{...}
+{col 22}{cmd:mm_rowdrop()}{...}
+{col 41}drop rows
+{col 22}{cmd:mm_coldrop()}{...}
+{col 41}drop columns
+{col 22}{cmd:mm_compindex()}{...}
+{col 41}obtain complementary index
 
 {col 5}   {c TLC}{hline 18}{c TRC}
 {col 5}{hline 3}{c RT}{it: String functions }{c LT}{hline}

@@ -8180,7 +8180,7 @@ end
 
 *! {smcl}
 *! {marker mm_matlist}{bf:mm_matlist.mata}{asis}
-*! version 1.0.5  05dec2024  Ben Jann
+*! version 1.0.6  05dec2026  Ben Jann
 version 9.2
 mata:
 
@@ -8207,7 +8207,7 @@ void mm_matlist(
 
     if ((rows(fmt)!=1 & rows(fmt)!=rows(X)) |
         (cols(fmt)!=1 & cols(fmt)!=cols(X))) _error(3200)
-    if (!anyof((0,1,2,3),b)) _error(3300)
+    if (!anyof((0,1,2,3,4),b)) _error(3300)
 
     fi = (rows(fmt)!=1 ? &i : &1)
     fj = (cols(fmt)!=1 ? &j : &1)
@@ -8236,14 +8236,13 @@ void mm_matlist(
     else            wd = wd :+ 2
 
     sfmt = "%" :+ strofreal(wd) :+ "s"
-
     if (save) {
         _mm_matlist(X, fmt, b, *rstr, *cstr, rtitle,
             wd, rw, sfmt, 1, cols(X), 1, 1, res)
         return
     }
 
-    lw = st_numscalar("c(linesize)") - ((2+rw+2*(b>0))+2*(b==1))
+    lw = st_numscalar("c(linesize)") - ((2*(b!=4)+rw+2*(b>0))+2*(b==1))
     if ((sum(wd)+cols(X))<=lw) {
         _mm_matlist(X, fmt, b, *rstr, *cstr, rtitle,
             wd, rw, sfmt, 1, cols(X), 1, 1)
@@ -8306,19 +8305,21 @@ void _mm_matlist(
     | transmorphic matrix res
     )
 {
-    real scalar          i, j, di, ri
-    string scalar        rfmt, line
+    real scalar          i, j, di, ri, stubwd
+    string scalar        rfmt, line, stub
     pointer(real scalar) scalar fi, fj
 
     di = args()<14
     fi = (rows(fmt)!=1 ? &i : &1)
     fj = (cols(fmt)!=1 ? &j : &1)
     rfmt = "%"+strofreal(rw)+"s"
+    stub = b==4 ? "" : "  "
+    stubwd = strlen(stub)
 
     if (di==0) {
         ri = 0
-        res = J(rows(X)+(1+(b==3))*(cstripe!="")+(b>0)+(b==1)
-            +(b==3)+(l==0&(b==0|b==2)),1,"")
+        res = J(rows(X)+(1+(b==3|b==4))*(cstripe!="")+(b>0)+(b==1)
+            +(b==3|b==4)+(l==0&(b==0|b==2)),1,"")
     }
 
     if (l==0 & (b==0 | b==2)) {
@@ -8326,13 +8327,14 @@ void _mm_matlist(
         else res[++ri] = ""
     }
     if (cstripe!="") {
-        if (b==3) {
-            line = sprintf("{txt}" + "{hline " + strofreal(2+rw+1) +  "}{c TT}"
-                + "{hline " + strofreal(sum(wd[|j0\j1|]:+1)-1) + "}")
+        if (b==3|b==4) {
+            line = sprintf("{txt}" + "{hline " + strofreal(stubwd+rw+1)
+                +  "}{c TT}" + "{hline " + strofreal(sum(wd[|j0\j1|]:+1)-1)
+                + "}")
             if (di) display(line)
             else res[++ri] = line
         }
-        line = sprintf("{txt}  ")
+        line = sprintf("{txt}" + stub)
         if (rstripe!="") line = line + sprintf(rfmt+" ", rtitle)
         if (b>0) line = line + sprintf((b==1 ? " " : "{c |}"))
         for (j=j0;j<=j1;j++) {
@@ -8343,15 +8345,16 @@ void _mm_matlist(
         else res[++ri] = line
     }
     if (b) {
-        line = sprintf("{txt}" + (b==1 ? (2+rw+1)*" " +
-            (l ? "{c TLC}" : " ") : "{hline " + strofreal(2+rw+1) + "}{c +}")
+        line = sprintf("{txt}" + (b==1 ? (stubwd+rw+1)*" " +
+            (l ? "{c TLC}" : " ")
+            : "{hline " + strofreal(stubwd+rw+1) + "}{c +}")
             + "{hline " + strofreal(sum(wd[|j0\j1|]:+1)+1-2*(b!=1)) + "}" +
             (b==1 ? (r ? "{c TRC}" : "") : ""))
         if (di) display(line)
         else res[++ri] = line
     }
     for (i=1;i<=rows(X);i++) {
-        line = sprintf("{txt}  ")
+        line = sprintf("{txt}" + stub)
         if (rstripe!="") line = line + sprintf(rfmt+" ", rstripe[i])
         if (b>0) line = line + sprintf((l | b!=1 ? "{c |}" : " "))
         line = line + sprintf("{res}")
@@ -8363,9 +8366,10 @@ void _mm_matlist(
         if (di) display(line)
         else res[++ri] = line
     }
-    if (b==1|b==3) {
-        line = sprintf("{txt}" + (b==1 ? (2+rw+1)*" " +
-            (l ? "{c BLC}" : " ") : "{hline " + strofreal(2+rw+1) + "}{c BT}")
+    if (b==1|b==3|b==4) {
+        line = sprintf("{txt}" + (b==1 ? (stubwd+rw+1)*" " +
+            (l ? "{c BLC}" : " ") : "{hline "
+            + strofreal(stubwd+rw+1) + "}{c BT}")
             + "{hline " + strofreal(sum(wd[|j0\j1|]:+1)+1-2*(b!=1)) + "}" +
             (b==1 ? (r ? "{c BRC}" : "") : ""))
         if (di) display(line)
@@ -8807,11 +8811,11 @@ end
 
 *! {smcl}
 *! {marker mm_version}{bf:mm_version.mata}{asis}
-*! version 2.0.6  11jan2026  Ben Jann
+*! version 2.0.7  13dec2026  Ben Jann
 
 version 9.1
 mata:
 
-real scalar mm_version() return(206)
+real scalar mm_version() return(207)
 
 end
